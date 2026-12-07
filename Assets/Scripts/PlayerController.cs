@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public bool gameOver = false;
     //declare a variable to control gravity within the game
     public float gravityModifier;
     //players health
@@ -58,7 +59,11 @@ public class PlayerController : MonoBehaviour
         {
             Grounded = true;
         }
-
+        if(other.gameObject.CompareTag("Obstacle"))
+        {
+            gameOver = true;
+            Debug.Log("Game over!");
+        }
                 
     }
 }

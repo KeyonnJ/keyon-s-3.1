@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class spawnManager : MonoBehaviour
 {
-
+    PlayerController playerControllerScript;
     float startDelay = 2;
     float repeatRate = 2;
     public GameObject obstaclePrefab;
@@ -12,6 +12,8 @@ public class spawnManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        //get the components/info on the playercontroller script
+        playerControllerScript = GameObject.Find("Player").GetComponent<PlayerController>();
         InvokeRepeating("SpawnObstacle", startDelay, repeatRate);
     }
 
@@ -22,6 +24,9 @@ public class spawnManager : MonoBehaviour
     }
     void SpawnObstacle()
     {
+        if(playerControllerScript.gameOver == false)
+        {
         Instantiate(obstaclePrefab, spawnPos, obstaclePrefab.transform.rotation);
+        }
     }
 }
